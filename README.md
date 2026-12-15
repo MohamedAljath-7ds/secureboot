@@ -80,17 +80,28 @@ Configure your identity provider details in `application.yml`:
 
 ```yaml
 
+server:
+  port: 8080
+
 secureboot:
+  enabled: true
 
-&#x20; enabled: true
+  jwt:
+    issuer-uri: https://identity.example.com
+    jwk-set-uri: https://identity.example.com/.well-known/jwks.json
+    audience: orders-api
 
-&#x20; jwt:
+  authorization:
+    enabled: true
+    role-claim: roles
+    rules:
+      - path: /api/admin/**
+        roles:
+          - ADMIN
 
-&#x20;   issuer-uri: https://identity.example.com
-
-&#x20;   jwk-set-uri: https://identity.example.com/.well-known/jwks.json
-
-&#x20;   audience: orders-api
+      - path: /api/user/**
+        roles:
+          - USER
 
 ```
 
