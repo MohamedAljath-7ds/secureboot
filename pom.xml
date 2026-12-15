@@ -1,32 +1,57 @@
-
+<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-    <modelVersion>4.0.0</modelVersion>
+	<modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.github.aljath</groupId>
-    <artifactId>secureboot-parent</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+	<groupId>io.github.mohamedaljath-7ds</groupId>
+	<artifactId>secureboot-parent</artifactId>
+	<version>1.0.0-SNAPSHOT</version>
+	<packaging>pom</packaging>
 
-    <packaging>pom</packaging>
+	<name>SecureBoot Parent</name>
+	<description>
+		Configurable security starter for Spring Boot applications
+	</description>
 
-    <name>SecureBoot Parent</name>
-    <description>
-        Configurable security starter for Spring Boot applications
-    </description>
+	<url>https://github.com/MohamedAljath-7ds/secureboot</url>
 
-    <properties>
-        <java.version>17</java.version>
-        <maven.compiler.release>${java.version}</maven.compiler.release>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spring-boot.version>3.5.7</spring-boot.version>
-    </properties>
+	<licenses>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses>
 
-    <modules>
-        <module>secureboot-autoconfigure</module>
-        <module>secureboot-starter</module>
-    </modules>
+	<developers>
+		<developer>
+			<name>Mohamed Aljath</name>
+			<url>https://github.com/MohamedAljath-7ds</url>
+			<roles>
+				<role>developer</role>
+			</roles>
+		</developer>
+	</developers>
+
+	<scm>
+		<connection>scm:git:https://github.com/MohamedAljath-7ds/secureboot.git</connection>
+		<developerConnection>
+			scm:git:ssh://git@github.com/MohamedAljath-7ds/secureboot.git</developerConnection>
+		<url>https://github.com/MohamedAljath-7ds/secureboot</url>
+	</scm>
+
+	<properties>
+		<java.version>17</java.version>
+		<maven.compiler.release>${java.version}</maven.compiler.release>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<spring-boot.version>3.5.7</spring-boot.version>
+	</properties>
+
+	<modules>
+		<module>secureboot-autoconfigure</module>
+		<module>secureboot-starter</module>
+	</modules>
 
 </project>

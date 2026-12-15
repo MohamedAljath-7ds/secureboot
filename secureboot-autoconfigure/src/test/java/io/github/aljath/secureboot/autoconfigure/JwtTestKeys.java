@@ -278,4 +278,23 @@ public static String createTokenWithCustomRoleClaim(
     ).getTokenValue();
 }
 
+
+public static String createTokenWithStringAudience() {
+
+    Instant now = Instant.now();
+
+    JwtClaimsSet claims = JwtClaimsSet.builder()
+            .issuer("https://issuer.example.com")
+            .subject("secureboot-user")
+            .issuedAt(now)
+            .expiresAt(now.plusSeconds(600))
+            .claim("aud", "orders-api")
+            .build();
+
+    return jwtEncoder().encode(
+            JwtEncoderParameters.from(claims)
+    ).getTokenValue();
+}
+
+
 }

@@ -1,41 +1,62 @@
+
 package io.github.aljath.secureboot.autoconfigure;
 
-import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.DelegatingJwtGrantedAuthoritiesConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
-import org.springframework.security.oauth2.server.resource.authentication.DelegatingJwtGrantedAuthoritiesConverter;
 
+/**
+ * Creates a JWT authentication converter for SecureBoot.
+ *
+ * <p>Combines authorities extracted from standard JWT scope claims
+ * with roles extracted from the configured role claim.</p>
+ *
+ * <p>Scope authorities use Spring Security's default {@code SCOPE_}
+ * prefix, while role authorities use the {@code ROLE_} prefix.</p>
+ */
 public class SecureBootJwtAuthenticationConverter {
 
-	public JwtAuthenticationConverter create(
-	        SecureBootAuthorizationProperties properties) {
+    /**
+     * Creates a SecureBoot JWT authentication converter factory.
+     */
+    public SecureBootJwtAuthenticationConverter() {
+    }
 
-	    JwtGrantedAuthoritiesConverter scopeConverter =
-	            new JwtGrantedAuthoritiesConverter();
+    /**
+     * Creates a JWT authentication converter using SecureBoot authorization
+     * properties.
+     *
+     * @param properties authorization properties containing the role claim name
+     * @return configured JWT authentication converter
+     */
+    public JwtAuthenticationConverter create(
+            SecureBootAuthorizationProperties properties) {
 
-	    JwtGrantedAuthoritiesConverter roleConverter =
-	            new JwtGrantedAuthoritiesConverter();
+        JwtGrantedAuthoritiesConverter scopeConverter =
+                new JwtGrantedAuthoritiesConverter();
 
-	    roleConverter.setAuthoritiesClaimName(
-	            properties.getRoleClaim()
-	    );
+        JwtGrantedAuthoritiesConverter roleConverter =
+                new JwtGrantedAuthoritiesConverter();
 
-	    roleConverter.setAuthorityPrefix("ROLE_");
+        roleConverter.setAuthoritiesClaimName(
+                properties.getRoleClaim()
+        );
 
-	    DelegatingJwtGrantedAuthoritiesConverter authoritiesConverter =
-	            new DelegatingJwtGrantedAuthoritiesConverter(
-	                    scopeConverter,
-	                    roleConverter
-	            );
+        roleConverter.setAuthorityPrefix("ROLE_");
 
-	    JwtAuthenticationConverter authenticationConverter =
-	            new JwtAuthenticationConverter();
+        DelegatingJwtGrantedAuthoritiesConverter authoritiesConverter =
+                new DelegatingJwtGrantedAuthoritiesConverter(
+                        scopeConverter,
+                        roleConverter
+                );
 
-	    authenticationConverter.setJwtGrantedAuthoritiesConverter(
-	            authoritiesConverter
-	    );
+        JwtAuthenticationConverter authenticationConverter =
+                new JwtAuthenticationConverter();
 
-	    return authenticationConverter;
-	}
-	
+        authenticationConverter.setJwtGrantedAuthoritiesConverter(
+                authoritiesConverter
+        );
+
+        return authenticationConverter;
+    }
 }
