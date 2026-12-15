@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>io.github.mohamedaljath-7ds</groupId>
 		<artifactId>secureboot-parent</artifactId>
-		<version>1.0.0-SNAPSHOT</version>
+		<version>1.0.0</version>
 	</parent>
 	<artifactId>secureboot-starter</artifactId>
 	<name>SecureBoot Starter</name>
