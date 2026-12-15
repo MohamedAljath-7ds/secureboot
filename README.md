@@ -74,18 +74,16 @@ Add the SecureBoot starter dependency to your Spring Boot application's `pom.xml
 
 
 
-Configure your identity provider details in `application.yml`:
+### Configure SecureBoot
 
-
+Configure your identity provider and authorization rules in `application.yml`:
 
 ```yaml
-
 server:
   port: 8080
 
 secureboot:
   enabled: true
-
   jwt:
     issuer-uri: https://identity.example.com
     jwk-set-uri: https://identity.example.com/.well-known/jwks.json
@@ -102,9 +100,7 @@ secureboot:
       - path: /api/user/**
         roles:
           - USER
-
 ```
-
 
 
 \### Configuration Properties
